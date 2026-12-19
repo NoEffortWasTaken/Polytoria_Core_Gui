@@ -4,6 +4,7 @@
 
 -- |Modules| -- 
 local util = require(script.Parent.util)
+local config = require(script.Parent.config)
 
 local player = Players.LocalPlayer
 
@@ -35,19 +36,30 @@ ui_tool_item.__index = ui_tool_item
 local function construct_ui(): ()
   
   local ui = {
-    button = util.new_button(script, Vector2.New(0, 0), Vector2.New(84, 84)),
+    button = util.new_button(script, config.tool_button_positionoffset, config.tool_button_sizeoffset, nil, config.unequipped_color),
   }
-  ui.tool_name = util.new_label(ui.button, Vector2.New(0, 0), Vector2.New(68, 68), `tool_name`, nil, 16)
-  ui.id = util.new_label(ui.button, Vector2.New(8, 55), Vector2.New(44, 21), `id`, nil, 16)
-  ui.image = util.new_image(ui.button, Vector2.New(0, 0), Vector2.New(68, 68), `tool_image`)
+  ui.tool_name = util.new_label(ui.button, config.tool_name_positionoffset, config.tool_name_sizeoffset, `tool_name`, nil, 16)
+  ui.id = util.new_label(ui.button, config.tool_id_positionoffset, config.tool_id_sizeoffset, `id`, nil, 16)
+  ui.image = util.new_image(ui.button, config.tool_image_positionoffset, config.tool_image_sizeoffset, `tool_image`)
   
-  ui.button.CornerRadius = 8
-  ui.tool_name.PositionRelative = Vector2.New(0.5, 0.5)
-  ui.tool_name.PivotPoint = Vector2.New(0.5, 0.5)
-  ui.id.PivotPoint = Vector2.New(0, 0)
-  ui.id.HorizontalAlignment = Enums.HorizontalAlignment.Left
-  ui.id.VerticalAlignment = Enums.VerticalAlignment.Top
-  ui.image.PositionRelative = Vector2.New(0.5, 0.5)
+  ui.button.PositionRelative = config.tool_button_positionrelative
+  ui.button.SizeRelative = config.tool_button_sizerelative
+  ui.button.PivotPoint = config.tool_button_pivotpoint
+  ui.button.Color = config.unequipped_color
+  ui.button.BorderColor = config.unequipped_border_color
+  ui.button.CornerRadius = config.tool_button_cornerradius
+  ui.button.BorderWidth = config.unequipped_borderwidth
+  ui.tool_name.PositionRelative = config.tool_name_positionrelative
+  ui.tool_name.SizeRelative = config.tool_name_sizerelative
+  ui.tool_name.PivotPoint = config.tool_name_pivotpoint
+  ui.id.PositionRelative = config.tool_id_positionrelative
+  ui.id.SizeRelative = config.tool_id_sizerelative
+  ui.id.PivotPoint = config.tool_id_pivotpoint
+  ui.id.HorizontalAlignment = config.tool_idx_halignment
+  ui.id.VerticalAlignment = config.tool_idx_valignment
+  ui.image.PositionRelative = config.tool_image_positionrelative
+  ui.image.SizeRelative = config.tool_image_sizerelative
+  ui.image.PivotPoint = config.tool_image_pivotpoint
   ui.image.Visible = false
   return ui
 end
@@ -99,16 +111,17 @@ end
 
 function ui_tool_item.on_tool_equipped(self: UIToolItem)
 
-  self.ui.button.BorderWidth = 4
-  self.ui.button.Color = Color.FromRGB(0, 151, 255, 255)
-  self.ui.button.BorderColor = Color.FromRGB(216, 235, 255)
+  self.ui.button.Color = config.equipped_color
+  self.ui.button.BorderColor = config.equipped_border_color
+  self.ui.button.BorderWidth = config.equipped_borderwidth
   self.equipped = true
 end
 
 function ui_tool_item.on_tool_unequipped(self: UIToolItem)
 
-  self.ui.button.BorderWidth = 0
-  self.ui.button.Color = Color.New(0, 0, 0, 0.49)
+  self.ui.button.Color = config.unequipped_color
+  self.ui.button.BorderColor = config.unequipped_border_color
+  self.ui.button.BorderWidth = config.unequipped_borderwidth
   self.equipped = false
 end
 
